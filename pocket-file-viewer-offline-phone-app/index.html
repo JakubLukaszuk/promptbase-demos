@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E5E63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Satchel">
+<meta name="description" content="Open almost any file on your phone, offline. Files stay on this device.">
+<meta name="referrer" content="no-referrer">
+<title>Satchel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('pocketViewer.settings') || '{}');
+    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+    if ([14, 16, 18, 20, 22].indexOf(s.textSize) > -1) document.documentElement.style.setProperty('--reading-size', s.textSize + 'px');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true">
+
+<main id="home" class="screen active" aria-label="Home">
+  <header class="home-head">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <h1>Satchel</h1>
+    </div>
+    <button id="home-menu-btn" class="icon-btn" type="button" aria-label="Settings" aria-haspopup="dialog"></button>
+  </header>
+  <div class="home-scroll">
+    <div class="home-inner">
+      <button id="open-btn" class="open-btn" type="button"></button>
+      <p class="privacy"><span id="privacy-icon"></span>Files stay on this device</p>
+      <p class="drop-hint">or drop a file anywhere on this page</p>
+
+      <section class="recent" aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 id="recent-title">Recent</h2>
+          <button id="clear-recent" class="link-btn" type="button" hidden>Clear all</button>
+        </div>
+        <ul id="recent-list"></ul>
+        <p id="recent-note" class="recent-note">Files you open appear here.</p>
+      </section>
+
+      <div class="formats-row">
+        <button id="formats-btn" class="link-btn" type="button" aria-haspopup="dialog">Formats</button>
+      </div>
+    </div>
+  </div>
+  <div class="drop-overlay" aria-hidden="true"><span>Drop to open</span></div>
+</main>
+
+<section id="viewer" class="screen" aria-label="Viewer" data-format="" data-state="">
+  <header class="topbar">
+    <button id="back-btn" class="icon-btn" type="button" aria-label="Back"></button>
+    <h1 id="viewer-title"></h1>
+    <button id="viewer-menu-btn" class="icon-btn" type="button" aria-label="Menu" aria-haspopup="dialog"></button>
+  </header>
+  <div id="find-bar" class="find-bar" role="search" hidden>
+    <input id="find-input" type="search" placeholder="Find in file" aria-label="Find in file" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <span id="find-count" aria-live="polite">0 of 0</span>
+    <button id="find-prev" class="icon-btn" type="button" aria-label="Previous match"></button>
+    <button id="find-next" class="icon-btn" type="button" aria-label="Next match"></button>
+    <button id="find-close" class="icon-btn" type="button" aria-label="Close find"></button>
+  </div>
+  <div id="viewer-body" class="viewer-body"></div>
+</section>
+
+<div id="sheet-backdrop" aria-hidden="true"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-title"></h2>
+    <button id="sheet-close" class="icon-btn" type="button" aria-label="Close"></button>
+  </div>
+  <div id="sheet-body"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

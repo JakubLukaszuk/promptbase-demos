@@ -1,0 +1,19 @@
+{
+  "name": "Satchel",
+  "short_name": "Satchel",
+  "description": "Open almost any file on your phone, offline. Files stay on this device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0E5E63",
+  "background_color": "#E2C79F",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
